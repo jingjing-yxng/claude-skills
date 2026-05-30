@@ -23,10 +23,21 @@ Turn any URL or pasted source into a single-page A4 editorial pitch summary — 
 
 ## Installation
 
-Copy a skill folder into your Claude Code skills directory:
+Copy any skill folder into your Claude Code skills directory:
 
 ```bash
+# deep-audit-plan
 cp -r deep-audit-plan ~/.claude/skills/
+
+# one-pager
+cp -r one-pager ~/.claude/skills/
 ```
 
-Then invoke it with `/deep-audit-plan`, or let it auto-trigger on a matching task.
+Then invoke a skill by its name (e.g. `/deep-audit-plan` or `/one-pager`), or let it auto-trigger on a matching task.
+
+To grab everything at once:
+
+```bash
+git clone https://github.com/jingjing-yxng/claude-skills.git
+cp -r claude-skills/*/  ~/.claude/skills/
+```
