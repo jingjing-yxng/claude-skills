@@ -1,0 +1,75 @@
+/* Reference CSS tokens — ADAPT, don't copy verbatim. Set --accent per company.
+   Editorial warm-neutral base + readable prose. Tailwind v4 (@import "tailwindcss").
+   Incorporates design-audit lessons: a measure cap, a dedicated chart palette, a
+   --surface token, and a clear type ladder. See references/design-audit.md. */
+
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --surface: #fbfbfd;                       /* cards, sidebar, sticky bars */
+  --foreground: rgb(38, 36, 52);
+  --foreground-muted: rgba(38, 36, 52, 0.66);
+  --foreground-subtle: rgba(38, 36, 52, 0.45);
+  --divider: rgba(38, 36, 52, 0.10);
+  --hover: rgba(91, 78, 230, 0.06);
+
+  /* THEME THIS per company (pick an accessible brand-derived accent) */
+  --accent: #5b4ee6;
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, white);
+  --accent-ink: color-mix(in srgb, var(--accent) 78%, black);
+
+  /* semantic tints for callouts / confidence (bg + AA-readable ink) */
+  --tint-blue: #e9f0fb;   --tint-blue-ink: #163152;
+  --tint-green: #e8f5ec;  --tint-green-ink: #14361f;
+  --tint-yellow: #faf1d6; --tint-yellow-ink: #3f2c0d;
+  --tint-red: #fbe9ea;    --tint-red-ink: #531019;
+  --tint-purple: #efeafc; --tint-purple-ink: #2d1c52;
+  --tint-gray: #f3f3f6;   --tint-gray-ink: #34333f;
+
+  /* dedicated CATEGORICAL chart palette — mid-tone, distinct hues, evenly spaced.
+     Reserve --accent for the highlighted/own-company series; DON'T reuse the dark
+     tint-*-ink text tokens as chart fills (they all read as near-black). */
+  --chart-1: #5b4ee6; --chart-2: #2f8f83; --chart-3: #d98324;
+  --chart-4: #c2497a; --chart-5: #3f6cd0; --chart-6: #7a8595;
+}
+
+html { color-scheme: light; }
+body {
+  background: var(--background);
+  color: var(--foreground);
+  -webkit-font-smoothing: antialiased;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+a { color: var(--accent-ink); text-underline-offset: 2px; }
+a:hover { text-decoration: underline; }
+
+/* Editorial prose. ~17px with a 70ch measure cap on running text keeps line length
+   in the readable 60–75ch band even on a wide column; full-width blocks opt out. */
+.prose-cs { font-size: 17px; line-height: 1.65; color: var(--foreground); }
+.prose-cs > *:first-child { margin-top: 0; }
+.prose-cs p, .prose-cs ul, .prose-cs ol, .prose-cs h2, .prose-cs h3 { max-width: 70ch; }
+.prose-cs table, .prose-cs figure, .prose-cs .full { max-width: none; }   /* charts/tables span full width */
+.prose-cs h1 { font-size: 2.5rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+.prose-cs h2 { font-size: 1.55rem; font-weight: 700; letter-spacing: -0.012em; margin-top: 2.75rem; margin-bottom: 0.55rem; }
+.prose-cs h3 { font-size: 1.16rem; font-weight: 650; letter-spacing: -0.005em; margin-top: 2rem; margin-bottom: 0.4rem; }
+.prose-cs h2 + p, .prose-cs h3 + p { margin-top: 0; }
+.prose-cs p { margin-top: 1rem; }
+.prose-cs ul { list-style: disc; padding-left: 1.3rem; margin-top: 1rem; }
+.prose-cs ol { list-style: decimal; padding-left: 1.3rem; margin-top: 1rem; }
+.prose-cs li { margin-top: 0.35rem; }
+.prose-cs strong { font-weight: 600; }   /* 400 < strong 600 < h3 650 < h2 700 */
+.prose-cs table { width: 100%; border-collapse: collapse; font-size: 0.84em; margin-top: 1.25rem; }
+.prose-cs th { text-align: left; background: var(--tint-gray); padding: 10px 12px; border: 1px solid var(--divider); font-weight: 600; font-size: 11.5px; letter-spacing: 0.03em; text-transform: uppercase; color: var(--foreground-muted); }
+.prose-cs td { padding: 10px 12px; border: 1px solid var(--divider); vertical-align: top; }
+.prose-cs tbody tr:hover td { background: var(--hover); }
+
+/* tables never force horizontal page scroll on mobile */
+@media (max-width: 640px) {
+  .prose-cs table { display: block; max-width: 100%; overflow-x: auto; white-space: nowrap; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
