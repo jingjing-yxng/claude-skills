@@ -1,0 +1,25 @@
+# claude-skills
+
+A collection of [Claude Code](https://claude.com/claude-code) skills.
+
+A skill is a folder containing a `SKILL.md` file — frontmatter (`name` + `description`) plus markdown instructions that Claude loads on demand when a task matches.
+
+## Skills
+
+### [`deep-audit-plan`](./deep-audit-plan/SKILL.md)
+A disciplined, front-loaded workflow for complex work: **understand → audit → clarify → plan**, then stop for approval before implementing.
+
+- **Exhaustive understanding** — reads every page of a PDF, crawls every internal page of a website (external links noted, not followed), reads all relevant files in a codebase, and launches one parallel agent per source when given several. Closes with a provable coverage report.
+- **Rigorous audit** — correctness, consistency, risk, gaps, quality.
+- **Targeted clarifying questions** — only the axes that actually matter (tone, style, design, logic, flow, UI, scope, constraints).
+- **Plan mode** — maps the work out and stops for approval; persists the approved plan to a file.
+
+## Installation
+
+Copy a skill folder into your Claude Code skills directory:
+
+```bash
+cp -r deep-audit-plan ~/.claude/skills/
+```
+
+Then invoke it with `/deep-audit-plan`, or let it auto-trigger on a matching task.
