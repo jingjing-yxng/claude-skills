@@ -1,6 +1,6 @@
 ---
 name: case-study
-description: One-prompt research-led case study WEBSITE about a real company. Fan-out web research → adversarial verification → McKinsey-style framework analysis → a freshly-built, interactive, fully-cited Next.js site you review before deploying. Use ONLY when the user wants a built website/artifact — triggers like "make/create/build a case study of {company}", "build a case-study site for {company}", "company teardown website". For a research report or a plain "deep dive / analyze {company}" with no website asked for, use /deep-research instead — this skill spends ~an hour building a site, so confirm a website is wanted before invoking. NOT for a quick text answer or a slide deck.
+description: One-prompt research-led case study WEBSITE about a real company. Fan-out web research → adversarial verification → McKinsey-style framework analysis → a freshly-built, interactive, fully-cited Next.js site you review before deploying. AUTO-TRIGGER whenever the user says "case study" with a company — "conduct/do/run/make/create/build a case study on/of {company}", "case study website/site for {company}", "company teardown" — and start the build directly without asking whether they want a website (the phrase "case study" implies the built artifact). ONLY route to /deep-research instead when the request has NO "case study"/"teardown"/"site" wording and is plainly just analysis — e.g. a bare "deep dive on / analyze / research {company}". NOT for a quick text answer or a slide deck.
 ---
 
 # Case Study Website Builder
@@ -23,7 +23,7 @@ One *prompt*, not one model turn. A real case study needs dozens of searches, so
 
 - **Company** (required): derived from the user's prompt.
 - **Depth** (optional, default `standard`): `quick` | `standard` | `deep`. Scales research fan-out, native-language budget, framework set, and section count. If the user says "comprehensive", "thorough", "exhaustive" → `deep`. If "quick", "overview", "light" → `quick`. **Resolve and record the depth in Phase 1; Phases 2–4 explicitly scale by it** (see the depth table in `references/research-plan-template.md`).
-- If the company is ambiguous (e.g. two companies share a name), ask one clarifying question before researching. Otherwise proceed autonomously.
+- **A "case study on/of {company}" request is itself the go-ahead — start building, don't ask whether they want a website.** The only thing worth a single clarifying question is genuine *company* ambiguity (e.g. two companies share a name, or "Phoenix" could be several firms). Otherwise proceed autonomously through all five phases and stop only at the Phase-5 handoff (before deploy).
 
 ## Workflow — five phases
 
