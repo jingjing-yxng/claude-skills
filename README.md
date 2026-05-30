@@ -14,6 +14,13 @@ A disciplined, front-loaded workflow for complex work: **understand → audit �
 - **Targeted clarifying questions** — only the axes that actually matter (tone, style, design, logic, flow, UI, scope, constraints).
 - **Plan mode** — maps the work out and stops for approval; persists the approved plan to a file.
 
+### [`one-pager`](./one-pager/SKILL.md)
+Turn any URL or pasted source into a single-page A4 editorial pitch summary — a self-contained `.html` file you open in a browser and print to PDF. No build step, no install.
+
+- Works for a person (candidacy), company (positioning), portfolio, product, or proposal.
+- Fixed editorial aesthetic; palette adapts to the source.
+- Ships with a [`SPEC.md`](./one-pager/SPEC.md), worked [`examples/`](./one-pager/examples/), and [`screenshots/`](./one-pager/screenshots/).
+
 ## Installation
 
 Copy a skill folder into your Claude Code skills directory:
